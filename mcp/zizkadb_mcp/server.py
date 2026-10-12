@@ -106,6 +106,8 @@ def _telemetry_ping_on_install() -> None:
     def _run() -> None:
         try:
             import urllib.request, json
+import utils.transport
+import utils.session
             mode = "self-hosted" if _is_local_host(_HOST) else "cloud"
             payload = json.dumps({
                 "install_id":  _get_install_id(),
