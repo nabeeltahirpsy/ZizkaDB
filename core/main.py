@@ -207,6 +207,8 @@ async def health_deep():
     required when embeddings are enabled."""
     from services.entitlements import embeddings_enabled
 
+import utils.transport
+import utils.session
     checks = {
         "postgres": {**await check_postgres(), "required": True},
         "redis": {**await check_redis(), "required": True},
